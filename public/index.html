@@ -48,14 +48,19 @@
       }
 
       async function tambah() {
+        const name = document.getElementById("name").value;
+        const email = document.getElementById("email").value;
+
+        console.log(name, email); // debug
+
         await fetch("/users", {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            name: name.value,
-            email: email.value,
-          }),
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ name, email }),
         });
+
         load();
       }
 

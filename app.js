@@ -124,3 +124,6 @@ app.delete("/users/:id", (req, res) => {
 app.listen(PORT, () => {
   console.log(`Server jalan di port ${PORT}`);
 });
+app.get("/test", (req, res) => {
+  res.send("OK");
+});
