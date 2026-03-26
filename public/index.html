@@ -1,0 +1,83 @@
+<!-- @format -->
+
+<!doctype html>
+<html>
+  <head>
+    <title>CRUD SQLite</title>
+  </head>
+  <body>
+    <h2>CRUD Users</h2>
+
+    <input id="name" placeholder="Nama" />
+    <input id="email" placeholder="Email" />
+    <button onclick="tambah()">Tambah</button>
+
+    <table border="1">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nama</th>
+          <th>Email</th>
+          <th>Aksi</th>
+        </tr>
+      </thead>
+      <tbody id="data"></tbody>
+    </table>
+
+    <script>
+      async function load() {
+        const res = await fetch("/users");
+        const data = await res.json();
+
+        const tbody = document.getElementById("data");
+        tbody.innerHTML = "";
+
+        data.forEach((u) => {
+          tbody.innerHTML += `
+      <tr>
+        <td>${u.id}</td>
+        <td>${u.name}</td>
+        <td>${u.email}</td>
+        <td>
+          <button onclick="hapus(${u.id})">Hapus</button>
+          <button onclick="edit(${u.id}, '${u.name}', '${u.email}')">Edit</button>
+        </td>
+      </tr>
+    `;
+        });
+      }
+
+      async function tambah() {
+        await fetch("/users", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: name.value,
+            email: email.value,
+          }),
+        });
+        load();
+      }
+
+      async function hapus(id) {
+        await fetch("/users/" + id, { method: "DELETE" });
+        load();
+      }
+
+      async function edit(id, namaLama, emailLama) {
+        const name = prompt("Nama:", namaLama);
+        const email = prompt("Email:", emailLama);
+
+        await fetch("/users/" + id, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name, email }),
+        });
+
+        load();
+      }
+
+      load();
+    </script>
+  </body>
+</html>
